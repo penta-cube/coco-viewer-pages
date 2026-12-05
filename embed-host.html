@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; frame-src 'self'; connect-src 'self' blob:; img-src 'self' blob:; object-src 'none'; base-uri 'none'" />
+  <title>Coco Viewer Embed Host Harness</title>
+  <script type="module" crossorigin src="/assets/embedHost-BX6bXqD8.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/bridgeLimits-CimsHWDk.js">
+  <link rel="modulepreload" crossorigin href="/assets/hostClient-5P-6IVzL.js">
+  <link rel="stylesheet" crossorigin href="/assets/embedHost-C0hy7A-K.css">
+</head>
+<body>
+  <header>
+    <span>In-memory bridge harness · <span id="status">booting</span></span>
+    <label id="cadence-cache-control" hidden>
+      <span id="file-source-label">Cadence cache</span>
+      <input id="cadence-cache-input" data-testid="cadence-cache-input" type="file" accept=".tgz,.tar.gz,application/gzip" />
+    </label>
+    <span id="scene-document-control" hidden>
+      <label>
+        Scene 문서
+        <input id="scene-document-input" data-testid="scene-document-input" type="file" accept=".json,application/json" />
+      </label>
+      <label>
+        sceneId
+        <input id="scene-id-input" data-testid="scene-id-input" type="text" placeholder="(첫 scene)" maxlength="128" />
+      </label>
+      <label id="scene-navigator-control" hidden>
+        <input id="scene-navigator-input" data-testid="scene-navigator-input" type="checkbox" />
+        표시줄
+      </label>
+    </span>
+    <span id="navigator-state" data-testid="navigator-state" hidden></span>
+    <span id="harness-view-control">
+      <label id="language-control" hidden>
+        언어
+        <select id="language-select" data-testid="language-select">
+          <option value="ko">ko</option>
+          <option value="en">en</option>
+        </select>
+      </label>
+      <label>
+        폭
+        <select id="panel-width" data-testid="panel-width">
+          <option value="">전체</option>
+          <option value="340">340px</option>
+          <option value="600">600px</option>
+          <option value="815">815px</option>
+        </select>
+      </label>
+      <label>
+        모양
+        <select id="presentation-select" data-testid="presentation-select">
+          <option value="inspector">inspector</option>
+          <option value="inspector-expanded">inspector-expanded</option>
+          <option value="viewport">viewport</option>
+        </select>
+      </label>
+      <span id="panels-control" hidden>
+        <label>
+          <input id="panel-left-input" data-testid="panel-left-input" type="checkbox" checked />
+          왼쪽 패널
+        </label>
+        <label>
+          <input id="panel-right-input" data-testid="panel-right-input" type="checkbox" checked />
+          오른쪽 패널
+        </label>
+      </span>
+    </span>
+    <span id="view-capture-control" hidden>
+      <label>
+        긴 변(px)
+        <input id="view-capture-size" data-testid="view-capture-size" type="number" min="256" max="2048" step="1" value="1280" />
+      </label>
+      <button id="view-capture-button" data-testid="view-capture-button" type="button">화면 캡처</button>
+    </span>
+  </header>
+  <pre id="scene-result" data-testid="scene-result" hidden></pre>
+  <figure id="view-capture-result" hidden>
+    <a id="view-capture-link" data-testid="view-capture-link" download="viewer-capture.png"><img id="view-capture-image" data-testid="view-capture-image" alt="Viewer 화면 캡처" /></a>
+    <figcaption id="view-capture-caption" data-testid="view-capture-caption"></figcaption>
+  </figure>
+  <iframe id="viewer" title="Coco Viewer Embed"></iframe>
+</body>
+</html>

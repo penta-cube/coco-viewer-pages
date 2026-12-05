@@ -1,0 +1,1 @@
+import{b as e,y as t}from"./imageClipboard-GikFn-Fn.js";import"./bridgeLimits-CimsHWDk.js";import{t as n}from"./ComparisonApp-DEf6Utsr.js";var r=e(),i=t(),a=document.getElementById(`root`);if(!a)throw Error(`Comparison root is missing`);(0,r.createRoot)(a).render((0,i.jsx)(n,{}));
